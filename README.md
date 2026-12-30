@@ -29,6 +29,7 @@ Each version is one HTML file with everything in it: the drawings, the stones, t
 - `astra-6-3/index.html` · 849 KB
 - `index.html` · the page that links both
 - `img/` · the preview pictures
+- `LICENSE` · MIT, for the code of both builds
 - `licenses/` · licences for Three.js and the two fonts
 
 ## Run it on your computer
@@ -44,5 +45,9 @@ On Windows the last line is `py -m http.server 8000`. Then open http://localhost
 ## Credits
 
 Both pages include [Three.js](https://github.com/mrdoob/three.js) (MIT licence). The Opus version uses two free fonts, [Instrument Serif](https://github.com/Instrument/instrument-serif) and [Barlow Condensed](https://github.com/jpt/barlow), both under the SIL Open Font License. The Astra version uses the Baskerville already on your device. Their licence texts are in `licenses/`.
+
+## Licence
+
+The code of both builds is under the MIT licence (see `LICENSE`), so you can reuse it, change it and learn from it. Three.js and the two fonts keep their own licences, in `licenses/`.
 
 Made by Sam Aing · [X](https://x.com/SammmAing) · [LinkedIn](https://www.linkedin.com/in/samnang-aing-639168341/) · [Threads](https://www.threads.com/@prompting_lab/) · [Instagram](https://www.instagram.com/samnang.aing/)
