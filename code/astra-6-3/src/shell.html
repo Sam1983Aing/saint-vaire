@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#291e18"><title>Saint Vaire · A cathedral in three drawings</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;overscroll-behavior:none;height:100%;background:#291e18;color:#fff3d9;font-family:Baskerville,"Times New Roman",serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+main{height:100%;user-select:none;-webkit-user-select:none}
+nav{position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:center;gap:clamp(24px,2vw,42px);padding:48px 0 max(env(safe-area-inset-bottom),3.5vh);background:linear-gradient(transparent,#140d0877);pointer-events:none}
+p{margin:0;font-size:clamp(19px,1.57vw,30px);font-style:italic;text-shadow:0 1px 8px #200e05}
+button{color:#402914;cursor:pointer;pointer-events:auto;background:#f8ebcc;font:normal 15px Baskerville,"Times New Roman",serif;letter-spacing:.12em;padding:0 24px;height:48px;display:flex;justify-content:center;align-items:center;gap:14px;border:1px solid #fffae6;outline-offset:5px;box-shadow:0 3px 14px #27100340,inset 0 0 0 3px #faeece,inset 0 0 0 4px #a88752;transition:background .18s}
+button:hover{background:#fff8e8}button:active{translate:0 1px}button:focus-visible{outline:2px solid ivory}
+svg{width:13px;fill:currentColor}
+[hidden]{display:none!important}
+#again{position:fixed;right:max(3vw,16px);bottom:max(3vh,env(safe-area-inset-bottom),16px);background:#1a110bbb;color:#fff4dc;border-color:#f2dcab90;box-shadow:none;font-size:14px}
+#again:hover{background:#392312}
+#status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#f7e2b4;text-align:center;background:radial-gradient(ellipse at center,#23312c,#101f1c 75%)}
+#status svg{width:min(224px,56vw,66vh);height:auto;fill:none;color:#d4ac66;margin-bottom:19px}
+#status strong{font-size:clamp(22px,4.6vw,34px);font-weight:normal;letter-spacing:.15em;padding-left:.15em;text-transform:uppercase}
+#notice:not(:empty),noscript{display:block;margin:22px auto 0;max-width:min(22em,85vw);font:normal 19px/1.36 Baskerville,"Times New Roman",serif;color:#f4ead2}
+@media(max-aspect-ratio:4/5){nav{flex-direction:column;gap:16px;padding-bottom:max(8vh,env(safe-area-inset-bottom))}p{font-size:22px}button{height:48px}}
+@media(max-height:520px){nav{padding:15px 0 max(9px,env(safe-area-inset-bottom));gap:10px}button{height:44px}}
+@media(max-width:480px) and (min-aspect-ratio:4/5){p{font-size:clamp(15px,4.55vw,19px)}button{padding:0 13px;gap:8px;font-size:13px}nav{gap:10px}}
+</style></head><body>
+<main aria-label="Saint Vaire, a cathedral in three drawings">
+<canvas aria-label="A continuous journey from an architectural drawing to the altar. Use the wheel, arrow keys or a two-finger swipe to seek. Space pauses the journey. Once inside, drag to look around."></canvas>
+<nav hidden><p>A cathedral in three drawings.</p><button id="play"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1L13 8 2 15Z"/></svg>ENTER</button></nav>
+<button id="again" hidden>FOLD BACK</button>
+<div id="status" role="status">
+<svg viewBox="-130 -44 260 88" aria-hidden="true">
+<g stroke="currentColor" stroke-width=".85" fill="none">
+<circle r="40" stroke-width="1.3"/><circle r="37.6"/><circle r="33.2"/>
+<circle r="13.2"/><circle r="10.4"/><circle r="7.6"/>
+<g id="petal"><path d="M10.4 0H35.6"/><circle cx="34" r="2.4"/>
+<g transform="rotate(15)"><circle cx="27.92" r="6.42"/><circle cx="27.92" r="4.3"/><path d="M27.92 -6.42 20.8 -5.46 12.8 0 20.8 5.46 27.92 6.42 M20.8 -5.46 27.92 0 20.8 5.46"/></g></g>
+<use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(210)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(330)"/>
+<path d="M46 0H108 M-46 0H-108 M53 3H104 M-53 3H-104"/>
+<path fill="currentColor" d="M107 0l6 -2 6 2 -6 2Z M-107 0l-6 -2 -6 2 6 2Z"/>
+</g></svg>
+<strong>Saint Vaire</strong><span id="notice"></span><noscript>Enable JavaScript to enter the cathedral.</noscript>
+</div>
+</main><!--film--></body></html>

@@ -2,64 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Saint Vaire · Opus 5.6 and Astra 6.3</title>
-<meta name="description" content="The same Gothic cathedral concept, built by two AI models in about ten hours each. Open both and walk inside.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saint Vaire: one cathedral, built twice</title>
+<meta name="description" content="Three flat drawings fold up into a Gothic cathedral you can walk into. Opus 5.6 and Astra 6.3, about ten hours each. Both live, the full code, the starter prompt and the detail sheet.">
+<meta name="theme-color" content="#1C1714">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='5' fill='%231C1714'/%3E%3Cpath d='M6 22V12Q6 6 13 3Q20 6 20 12V22Z' fill='none' stroke='%23E3A63B' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/BigShoulders-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://sam1983aing.github.io/saint-vaire/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Saint Vaire · Opus 5.6 and Astra 6.3">
-<meta property="og:description" content="The same Gothic cathedral concept, built by two AI models in about ten hours each. Open both and walk inside.">
-<meta property="og:image" content="https://sam1983aing.github.io/saint-vaire/img/share.jpg">
 <meta property="og:url" content="https://sam1983aing.github.io/saint-vaire/">
+<meta property="og:title" content="Saint Vaire: one cathedral, built twice">
+<meta property="og:description" content="Three flat drawings fold up into a Gothic cathedral you can walk into. Opus 5.6 and Astra 6.3, about ten hours each. Both live, the full code, the starter prompt and the detail sheet.">
+<meta property="og:image" content="https://sam1983aing.github.io/saint-vaire/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Opus 5.6's cathedral on the left, Astra 6.3's on the right, both rising above their town">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sam1983aing.github.io/saint-vaire/img/share.jpg">
-<meta name="theme-color" content="#16120f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='5' fill='%2316120f'/%3E%3Cpath d='M6 22V12Q6 6 13 3Q20 6 20 12V22Z' fill='none' stroke='%23d4ac5f' stroke-width='1.8'/%3E%3C/svg%3E">
-<style>
-  :root { --ink: #f3ead8; --soft: rgba(243,234,216,.66); --gold: #d4ac5f; --bg: #16120f; --card: #201a15; --line: rgba(243,234,216,.12); }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font: 17px/1.5 -apple-system, system-ui, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased;
-         min-height: 100vh; padding: clamp(28px, 6vw, 80px) clamp(18px, 5vw, 64px) 48px; }
-  header { max-width: 1240px; margin: 0 auto clamp(28px, 5vw, 56px); }
-  .eyebrow { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
-  h1 { font-family: "Iowan Old Style", Baskerville, Georgia, serif; font-weight: 400; font-size: clamp(44px, 7vw, 96px);
-       line-height: .98; letter-spacing: -.01em; margin: 0 0 18px; }
-  h1 em { color: var(--gold); }
-  .lede { max-width: 640px; color: var(--soft); font-size: clamp(17px, 1.6vw, 20px); margin: 0; }
-  .pair { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); }
-  .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-          color: inherit; text-decoration: none; transition: transform .35s cubic-bezier(.2,.8,.2,1.2), border-color .3s; }
-  .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: rgba(212,172,95,.55); outline: none; }
-  .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0e0b09; }
-  .meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px 22px; }
-  .name { font-family: "Iowan Old Style", Baskerville, Georgia, serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1; margin: 0 0 6px; }
-  .tool { font-size: 14px; color: var(--soft); margin: 0; }
-  .go { flex: none; font-size: 15px; font-weight: 600; color: var(--bg); background: var(--gold); padding: 11px 18px; border-radius: 999px; white-space: nowrap; }
-  .how { max-width: 1240px; margin: clamp(28px, 4vw, 44px) auto 0; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--soft); font-size: 15px;
-         border-top: 1px solid var(--line); padding-top: 20px; }
-  .how b { color: var(--ink); font-weight: 600; }
-  footer { max-width: 1240px; margin: 28px auto 0; font-size: 14px; color: var(--soft); }
-  footer a { color: var(--ink); }
-  @media (max-width: 760px) { .pair { grid-template-columns: 1fr; } }
-</style>
+<script src="site.js" defer></script>
 </head>
-<body>
-<header>
-  <p class="eyebrow">Same concept · about ten hours each</p>
-  <h1>Saint Vaire, built <em>twice</em></h1>
-  <p class="lede">A Gothic cathedral that builds itself out of its own flat drawings, then lets you walk inside. Two AI models got the same idea. Open both and decide which one did it better.</p>
+<body class="hub">
+<a class="skip" href="#both">Skip to the two cathedrals</a>
+<header class="hero" id="top"><div class="wrap">
+<p class="eye">Flat to 3D · Opus 5.6 vs Astra 6.3</p>
+<h1>Saint Vaire</h1>
+<p class="sub">Three flat drawings fold up into a Gothic cathedral you can walk into. I gave the same concept to two AI models, about ten hours each. Both are here with the full code, the starter prompt and a detail sheet with the words for each effect. Take them.</p>
+<p class="go"><a class="btn gold" href="#both">See both <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn" href="detail-sheet.html">Detail sheet <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn" href="#prompt">Starter prompt</a></p>
+</div>
+<div class="wrap" id="both"><div class="duo"><article class="ver">
+<div class="scr"><video data-auto muted loop playsinline preload="none" poster="img/preview-opus.webp" width="768" height="432" aria-label="The whole Opus 5.6 story, 42 seconds played at double speed"><source src="img/preview-opus.mp4" type="video/mp4"></video><span class="tag o">Opus 5.6</span><span class="live">Preview · 2x</span></div>
+<div class="in">
+<h3>Opus 5.6</h3><p class="by">Claude Opus 5.6, built in Claude Code</p>
+<p>Better at how every line connects, and for me the inside has a bit more detail. Almost fifteen thousand small bricks and a real reflection on the floor.</p>
+<ul class="facts"><li><b>423 KB</b>one HTML file</li><li><b>32</b>files of readable code</li><li><b>0</b>photos or 3D models</li><li><b>10.1 h</b>of work</li></ul>
+<p class="go"><a class="btn gold" href="opus-5-6/">Open it live <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn" href="downloads/saint-vaire-opus-5-6.zip" download>Code, 0.5 MB <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a><a class="btn" href="https://github.com/Sam1983Aing/saint-vaire/tree/main/code/opus-5-6">Browse <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+</div></article><article class="ver">
+<div class="scr"><video data-auto muted loop playsinline preload="none" poster="img/preview-astra.webp" width="768" height="432" aria-label="The whole Astra 6.3 story, 42 seconds played at double speed"><source src="img/preview-astra.mp4" type="video/mp4"></video><span class="tag a">Astra 6.3</span><span class="live">Preview · 2x</span></div>
+<div class="in">
+<h3>Astra 6.3</h3><p class="by">GPT-6.3 Astra, built in Codex</p>
+<p>Richer colour, and the stone animation I love most. Big bevelled blocks, and a printed map that stands up as a town.</p>
+<ul class="facts"><li><b>849 KB</b>one HTML file</li><li><b>99</b>files of readable code</li><li><b>0</b>photos or 3D models</li><li><b>10 h</b>of work</li></ul>
+<p class="go"><a class="btn cyan" href="astra-6-3/">Open it live <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn" href="downloads/saint-vaire-astra-6-3.zip" download>Code, 0.6 MB <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a><a class="btn" href="https://github.com/Sam1983Aing/saint-vaire/tree/main/code/astra-6-3">Browse <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a></p>
+</div></article></div>
+<div class="note"><p><b>Open them side by side.</b> I gave the outside to Astra by a hair, and the inside goes to Opus. Press the first button to fold the drawings up, then scroll to move through the story at your own speed, or let it play. Drag to look around once you’re inside.</p><p>Use a laptop or a desktop with a browser that has WebGL 2. The first load takes a few seconds while your computer builds the whole cathedral from code. I haven’t tested it on a real phone.</p></div></div>
 </header>
-<main class="pair">
-  <a class="card" href="opus-5-6/">
-    <img src="img/opus.jpg" alt="Opus 5.6's cathedral rising above its town" width="1600" height="900">
-    <div class="meta"><div><p class="name">Opus 5.6</p><p class="tool">Built with Claude Code</p></div><span class="go">Open it</span></div>
-  </a>
-  <a class="card" href="astra-6-3/">
-    <img src="img/astra.jpg" alt="Astra 6.3's cathedral rising above its town" width="1600" height="900">
-    <div class="meta"><div><p class="name">Astra 6.3</p><p class="tool">Built with Codex</p></div><span class="go">Open it</span></div>
-  </a>
+<main>
+<section id="prompt" class="cut dark"><div class="wrap split">
+<div><h2>The starter prompt</h2>
+<p class="lead">This is what I would type first. Swap the parts in brackets for your own idea.</p>
+<p>It won’t give you my cathedral. It gets you a first version of yours, and that’s where the real work starts. The second prompt comes after you’ve looked at that first version, and it’s where most of the ten hours went.</p>
+<div class="not"><b>The mistake most beginners make</b> is one line like this, a first result in under half an hour, and then they stop.<q>Build me a 3D cathedral that builds itself out of three drawings</q>Ask for a first version that takes at least two hours instead. Then spend the real time polishing it with skills.</div></div>
+<div><div class="box"><div class="boxbar"><span>1 · The first version</span><button class="copy" type="button" data-copy="p1"><span>Copy</span></button></div><pre id="p1" tabindex="0">Build a short 3D story that runs in the browser with Three.js: [a Gothic cathedral] that starts as flat drawings and ends with me walking inside it.
+
+The idea: a sheet of paper lies on [a table]. On it are three flat drawings of [the cathedral], the kind an architect makes: the floor plan, the front and a cut along its whole length. Everybody reads it as flat. Then the sheet folds up, each drawing lifts off the paper as coloured light, and the three slide into each other until they turn out to be one building. A wave of light turns the lines into [stone]. The real [cathedral] builds itself [block by block], the paper becomes [the town] around it, and the camera goes through the doors and inside. One shot, no cuts.
+
+What I care about:
+- The fold is the hook. If the flat drawing turning into 3D isn't amazing, nobody sees the rest.
+- The drawings are the building. Make them from the 3D model, or check them against it, so every door and window matches.
+- Every piece that flies in is exactly one piece of the finished [wall], so nothing gets swapped when it lands.
+- Everything in code. No image textures, no downloaded models, no photos. One HTML file.
+- One clock drives everything, so scrolling plays it forward and back and both directions show the same pictures.
+
+Take at least two hours on this first version. I want the whole story there, from the drawings on the table all the way inside. Rough is fine, nothing missing. Save it as a frozen copy, then show me pictures of every moment before you polish anything.</pre></div>
+<div class="box"><div class="boxbar"><span>2 · Once you’ve seen it</span><button class="copy" type="button" data-copy="p2"><span>Copy</span></button></div><pre id="p2" tabindex="0">I like this first version. Now spend [8 more hours] polishing the details with the skills from https://github.com/MengTo/Skills. Look at my page, choose the right skills for each part and tell me which ones you picked. Work on the weakest moment first. After every pass, look at real pictures from the running page, also from close up, fix what looks most fake, and save a frozen copy before the next pass.</pre></div></div>
+</div></section>
+
+<section id="steps" class="cut"><div class="wrap top"><h2>How it was built</h2><p class="lead">Seven parts, in the same order as the video. The detail sheet has every technique in plain words, a line you can paste and the file it lives in, for both models.</p></div>
+<ol class="wrap steps"><li><a href="detail-sheet.html#sheet"><div class="pair"><img src="img/steps/sheet-o-900.webp" srcset="img/steps/sheet-o-900.webp 900w, img/steps/sheet-o-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="The Opus sheet: three drawings on a dark stone slab with SAINT VAIRE carved in gold" loading="lazy" decoding="async"><img src="img/steps/sheet-a-900.webp" srcset="img/steps/sheet-a-900.webp 900w, img/steps/sheet-a-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="The Astra sheet: three engraved drawings in a green leather folder on a walnut table" loading="lazy" decoding="async"><span class="tag o">Opus 5.6</span><span class="tag a">Astra 6.3</span></div><span class="tx"><small>Step 1 · Sheet</small><strong>Three drawings that are the building</strong><em>Let the model draw the drawings</em><em>Or draw them and check them</em><em>Something real under the paper</em></span></a></li><li><a href="detail-sheet.html#light"><div class="pair"><img src="img/steps/light-o-900.webp" srcset="img/steps/light-o-900.webp 900w, img/steps/light-o-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Opus: blue, red and gold line churches sliding together over the folded sheet" loading="lazy" decoding="async"><img src="img/steps/light-a-900.webp" srcset="img/steps/light-a-900.webp 900w, img/steps/light-a-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Astra: cyan, red and gold drawings rising off the sheet as light" loading="lazy" decoding="async"><span class="tag o">Opus 5.6</span><span class="tag a">Astra 6.3</span></div><span class="tx"><small>Step 2 · Light</small><strong>The drawings lift off as coloured light</strong><em>One model drawn as lines, three times</em><em>Where bright lines cross, they burn to white</em></span></a></li><li><a href="detail-sheet.html#gold"><div class="pair"><img src="img/steps/gold-o-900.webp" srcset="img/steps/gold-o-900.webp 900w, img/steps/gold-o-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Opus: the white line model with daylight bursting from the rose window" loading="lazy" decoding="async"><img src="img/steps/gold-a-900.webp" srcset="img/steps/gold-a-900.webp 900w, img/steps/gold-a-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Astra: the gold drawing lands and light bursts from the foot of the front" loading="lazy" decoding="async"><span class="tag o">Opus 5.6</span><span class="tag a">Astra 6.3</span></div><span class="tx"><small>Step 3 · Gold</small><strong>A wave of gold turns lines into stone</strong><em>A shape that grows from one point</em></span></a></li><li><a href="detail-sheet.html#stones"><div class="pair"><img src="img/steps/stones-o-900.webp" srcset="img/steps/stones-o-900.webp 900w, img/steps/stones-o-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Opus: thousands of small bricks rising into the walls" loading="lazy" decoding="async"><img src="img/steps/stones-a-900.webp" srcset="img/steps/stones-a-900.webp 900w, img/steps/stones-a-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Astra: big bevelled blocks flying in close to the rose window" loading="lazy" decoding="async"><span class="tag o">Opus 5.6</span><span class="tag a">Astra 6.3</span></div><span class="tx"><small>Step 4 · Stones</small><strong>Stone by stone</strong><em>A flying stone is one stone of the finished wall</em><em>The Astra look: crafted stone up close</em><em>The Opus look: weight and scale</em></span></a></li><li><a href="detail-sheet.html#town"><div class="pair"><img src="img/steps/town-o-900.webp" srcset="img/steps/town-o-900.webp 900w, img/steps/town-o-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Opus: the paper becomes ground and fields around the finished cathedral" loading="lazy" decoding="async"><img src="img/steps/town-a-900.webp" srcset="img/steps/town-a-900.webp 900w, img/steps/town-a-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Astra: houses printed flat on the map start to stand up around the cathedral" loading="lazy" decoding="async"><span class="tag o">Opus 5.6</span><span class="tag a">Astra 6.3</span></div><span class="tx"><small>Step 5 · Town</small><strong>The table turns into a town</strong><em>Print it flat first, then stand it up</em></span></a></li><li><a href="detail-sheet.html#inside"><div class="pair"><img src="img/steps/inside-o-900.webp" srcset="img/steps/inside-o-900.webp 900w, img/steps/inside-o-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Opus: coloured window light across the marble floor in front of the altar" loading="lazy" decoding="async"><img src="img/steps/inside-a-900.webp" srcset="img/steps/inside-a-900.webp 900w, img/steps/inside-a-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Astra: coloured window light on the stone floor between the pews" loading="lazy" decoding="async"><span class="tag o">Opus 5.6</span><span class="tag a">Astra 6.3</span></div><span class="tx"><small>Step 6 · Inside</small><strong>Window light on the floor</strong><em>Light traced toward the sun</em><em>A real reflection, or a fake one</em></span></a></li><li><a href="detail-sheet.html#floor"><div class="pair"><img src="img/steps/floor-o-900.webp" srcset="img/steps/floor-o-900.webp 900w, img/steps/floor-o-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Opus: brass lines and a labyrinth in the marble floor of the nave" loading="lazy" decoding="async"><img src="img/steps/floor-a-900.webp" srcset="img/steps/floor-a-900.webp 900w, img/steps/floor-a-1600.webp 1600w" sizes="(max-width:900px) 50vw, 17vw" width="1600" height="900" alt="Astra: the floor plan from the first sheet laid into the floor in brass" loading="lazy" decoding="async"><span class="tag o">Opus 5.6</span><span class="tag a">Astra 6.3</span></div><span class="tx"><small>Step 7 · Floor</small><strong>The plan under your feet</strong><em>The first drawing comes back</em></span></a></li></ol>
+<p class="wrap go"><a class="btn gold" href="detail-sheet.html">Read the detail sheet <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn" href="downloads/saint-vaire-detail-sheet.pdf" download>PDF <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a><a class="btn" href="downloads/saint-vaire-detail-sheet.md" download>Markdown <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a></p>
+</section>
+
+<section id="skills" class="cut"><div class="wrap top"><h2>The skills they used</h2><p class="lead">Both picked from <a href="https://github.com/MengTo/Skills">Meng To’s free skills library</a>. Same library, different picks.</p></div>
+<div class="wrap"><div class="cols3"><div class="col"><h3>Both of them</h3><ul><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-paper-material">3d-paper-material</a><span>Paper</span></li><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-wood-material">3d-wood-material</a><span>Wood</span></li><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-metal-material">3d-metal-material</a><span>Metal</span></li><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-sky-background">3d-sky-background</a><span>Sky</span></li><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-sky-rays">3d-sky-rays</a><span>Sun rays</span></li></ul></div><div class="col"><h3><span class="tag o">Opus 5.6</span> only</h3><ul><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-survey-scan">3d-survey-scan</a><span>The wave of light</span></li><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/procedural-film/design-motion-for-shot-transitions">design-motion-for-shot-transitions</a><span>Moving from one shot to the next</span></li></ul></div><div class="col"><h3><span class="tag a">Astra 6.3</span> only</h3><ul><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/web-design/threejs-landscape">threejs-landscape</a><span>Landscape</span></li><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/3d-falling-leaves">3d-falling-leaves</a><span>Falling leaves</span></li><li><a href="https://github.com/MengTo/Skills/tree/main/agent-skills/3d/animate-procedural-birds">animate-procedural-birds</a><span>Birds</span></li></ul></div></div>
+<div class="box" style="margin-top:clamp(20px,2vw,32px)"><div class="boxbar"><span>Paste this in your own project</span><button class="copy" type="button" data-copy="sk"><span>Copy</span></button></div><pre id="sk" tabindex="0">Here is a skill library: https://github.com/MengTo/Skills. Look at my page and choose the right skills for each part.</pre></div></div>
+</section>
+
+<section id="time" class="cut"><div class="wrap split"><div><h2>Time and size</h2><p class="lead">Same concept, about the same hours. Very different first versions.</p></div><div><div class="tw"><table><thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col" class="o">Opus 5.6</th><th scope="col" class="a">Astra 6.3</th></tr></thead><tbody><tr><th scope="row">First version</th><td>34 minutes</td><td>about 3 hours</td></tr><tr><th scope="row">Whole build</th><td>about 10.1 hours</td><td>about 10 hours</td></tr><tr><th scope="row">Saved copies</th><td>9 frozen versions</td><td>289 snapshots</td></tr><tr><th scope="row">File size</th><td>about 420 KB, its code zipped inside the page</td><td>about 850 KB, Three.js inside</td></tr></tbody></table></div></div></div></section>
+
+<section id="take" class="cut"><div class="wrap top"><h2>Take it home</h2></div>
+<div class="wrap split">
+<div><h3>Run it on your computer</h3>
+<ol class="run"><li>Download a zip below and unzip it.</li><li>Open a terminal inside the folder.</li><li>Type this and leave it open: <span class="cmd"><code id="cmd">python3 -m http.server 8000</code><button class="copy" type="button" data-copy="cmd"><span>Copy</span></button></span></li><li>Opus: go to <code>http://localhost:8000</code>. Astra: go to <code>http://localhost:8000/dev.html</code>.</li></ol>
+<p>Double-clicking won’t work, because browsers only run this kind of code from a server and that one line starts one. On Windows it is <code>py -m http.server 8000</code>. Or open the folder in Claude Code or Codex and ask it to run the page.</p>
+<p>Want the one-file version, like the live pages? Type <code>npm install</code> and then <code>npm run build</code> in either folder.</p>
+<ul class="dl"><li><a href="downloads/saint-vaire-opus-5-6.zip" download><b>Opus 5.6, full code</b><span>0.5 MB</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a></li><li><a href="downloads/saint-vaire-astra-6-3.zip" download><b>Astra 6.3, full code</b><span>0.6 MB</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a></li><li><a href="downloads/saint-vaire-detail-sheet.pdf" download><b>Detail sheet</b><span>PDF</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a></li><li><a href="downloads/saint-vaire-detail-sheet.md" download><b>Detail sheet</b><span>Markdown, for your AI</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></a></li></ul></div>
+<div><h3><span class="tag o">Opus 5.6</span></h3><dl class="chg"><div><dt>Every size of the church</dt><dd><a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/code/opus-5-6/src/dims.js"><code>src/dims.js</code></a><span>The single source for the model, the three drawings, the glass and the light.</span></dd></div><div><dt>The name carved in the slab</dt><dd><a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/code/opus-5-6/src/first.js"><code>src/first.js</code></a><span>Look for <code>SAINT</code> and <code>VAIRE</code>.</span></dd></div><div><dt>The bricks</dt><dd><a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/code/opus-5-6/src/mason.js"><code>src/mason.js</code></a><span>How many, when they land, how they rise, hang and drop.</span></dd></div><div><dt>Jump to a moment</dt><dd>In the address.<span>Add <code>?t=24</code> at the end of the address to start at 24 seconds, or <code>?clean</code> to hide the buttons. Space plays and pauses, the arrows step.</span></dd></div></dl><div style="height:clamp(24px,3vw,40px)"></div><h3><span class="tag a">Astra 6.3</span></h3><dl class="chg"><div><dt>The measurements of the front</dt><dd><a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/code/astra-6-3/src/measure.js"><code>src/measure.js</code></a><span>In metres. The drawing and the building both read them.</span></dd></div><div><dt>The gold name on the folder</dt><dd><a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/code/astra-6-3/src/desk.js"><code>src/desk.js</code></a><span>Look for <code>SAINT VAIRE</code>.</span></dd></div><div><dt>The stone surface</dt><dd><a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/code/astra-6-3/src/quarry.js"><code>src/quarry.js</code></a><span>The baked quarry face every block takes a patch of.</span></dd></div><div><dt>The camera path</dt><dd><a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/code/astra-6-3/src/route.js"><code>src/route.js</code></a><span>The key poses the camera moves through.</span></dd></div><div><dt>Jump to a moment</dt><dd>In the address.<span>Add <code>?t=24</code> at the end of the address to start at 24 seconds, or <code>?clean</code> to hide the buttons.</span></dd></div></dl></div>
+</div></section>
+
+<section id="links" class="cut"><div class="wrap top"><h2>Free links</h2></div>
+<ul class="wrap links">
+<li><a href="https://github.com/MengTo/Skills"><b>Meng To’s skills</b><span>The free skill library both models picked from.</span><small>github.com/MengTo/Skills</small></a></li>
+<li><a href="https://github.com/Sam1983Aing/saint-vaire"><b>The code on GitHub</b><span>Both builds, readable, MIT licence.</span><small>github.com/Sam1983Aing/saint-vaire</small></a></li>
+<li><a href="https://threejs.org/"><b>Three.js</b><span>The free 3D library under both cathedrals.</span><small>threejs.org</small></a></li>
+<li><a href="https://threeui.com?via=sam"><b>ThreeUI</b><span>The Three.js library I use for fresh 3D ideas. It sponsors the video, and this is my link.</span><small>threeui.com</small></a></li>
+</ul></section>
 </main>
-<p class="how"><span><b>Press the button</b> to fold the drawings up</span><span><b>Scroll</b> to move through it at your own speed</span><span><b>Drag</b> to look around inside</span><span>Best on a laptop or desktop</span><span>Everything is code: no photos, no 3D model files</span></p>
-<footer>Made by <a href="https://x.com/SammmAing">Sam Aing</a>. Full breakdown of both builds coming soon.</footer>
-</body>
-</html>
+<footer class="foot"><div class="wrap">
+<p>Saint Vaire is an invented cathedral. There are no photos, no image files and no downloaded 3D models in either version. Everything is made in code.</p>
+<p>The code of both builds is free to use, change and build on, paid work included. It has the <a href="https://github.com/Sam1983Aing/saint-vaire/blob/main/LICENSE">MIT licence</a>, so keep that file with it. Both run on <a href="https://threejs.org/">Three.js</a>, which is MIT licensed too. This page is set in Big Shoulders, Barlow Condensed, Archivo and IBM Plex Mono, all under the Open Font License (<a href="https://github.com/Sam1983Aing/saint-vaire/tree/main/licenses">licences</a>).</p>
+<p>Made by Sam Aing · <a href="https://x.com/SammmAing">X</a> · <a href="https://www.linkedin.com/in/samnang-aing-639168341/">LinkedIn</a> · <a href="https://www.threads.com/@prompting_lab/">Threads</a> · <a href="https://www.instagram.com/samnang.aing/">Instagram</a></p>
+</div></footer>
+</body></html>
